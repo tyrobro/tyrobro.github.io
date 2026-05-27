@@ -1,0 +1,264 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#111111;
+    --surface:#202020;
+    --surface2:#424242;
+    --surface3:#2a2a2a;
+    --border:#424242;
+    --border2:#333333;
+    --text:#e3e3e3;
+    --text2:#aaaaaa;
+    --text3:#666666;
+    --accent:#e3e3e3;
+    --accent-dim:#424242;
+    --white:#e3e3e3;
+  }
+  body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:600px;padding:0}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:600px}
+  .left{padding:2rem;background:var(--surface);border-right:1px solid var(--border)}
+  .right{padding:2rem;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1.25rem}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:1.75rem}
+  .brand-dot{width:36px;height:36px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+  .brand-dot svg{width:20px;height:20px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round}
+  .brand-title{font-size:17px;font-weight:600;letter-spacing:-.3px;color:var(--text)}
+  .brand-sub{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-top:1px}
+  label{display:block;font-size:11px;font-weight:500;color:var(--text3);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+  .field{margin-bottom:1.1rem}
+  input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-family:'Sora',sans-serif;color:var(--text);background:var(--surface3);transition:.15s;outline:none}
+  input:focus{border-color:var(--text2);box-shadow:0 0 0 3px rgba(227,227,227,.07)}
+  input::placeholder{color:var(--text3)}
+  input[type=number]::-webkit-inner-spin-button{opacity:.3}
+  .amt-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:.6rem}
+  .amt-chip{padding:5px 12px;border-radius:20px;border:1px solid var(--border);font-size:11.5px;font-family:'DM Mono',monospace;cursor:pointer;color:var(--text2);background:transparent;transition:.12s}
+  .amt-chip:hover{border-color:var(--text2);color:var(--text)}
+  .amt-chip.active{border-color:var(--text);background:var(--text);color:var(--bg)}
+  .btn{width:100%;padding:12px;border-radius:11px;background:var(--text);color:var(--bg);border:none;font-size:14px;font-weight:600;font-family:'Sora',sans-serif;cursor:pointer;transition:.15s;letter-spacing:.2px;margin-top:.25rem}
+  .btn:hover{background:#ffffff;transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .right-label{font-size:10px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;color:var(--text3);align-self:center}
+  .qr-card{background:var(--surface);border-radius:18px;padding:1.5rem;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:1rem;width:100%}
+  .qr-wrap{position:relative;width:180px;height:180px;border-radius:12px;overflow:hidden;background:var(--surface3);display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+  canvas#qr{border-radius:8px}
+  .qr-badge{position:absolute;bottom:8px;right:8px;background:var(--surface2);color:var(--text);font-size:9px;font-weight:600;font-family:'DM Mono',monospace;padding:2px 7px;border-radius:20px;letter-spacing:.5px;border:1px solid var(--border)}
+  .qr-name{font-size:15px;font-weight:600;color:var(--text);text-align:center}
+  .qr-upi{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;text-align:center}
+  .qr-amt{font-size:22px;font-weight:600;color:var(--text);font-family:'DM Mono',monospace;letter-spacing:-1px}
+  .divider{width:100%;height:1px;background:var(--border)}
+  .link-box{width:100%;background:var(--surface3);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px;border:1px solid var(--border)}
+  .link-text{font-size:10.5px;font-family:'DM Mono',monospace;color:var(--text2);flex:1;word-break:break-all;line-height:1.5}
+  .copy-btn{flex-shrink:0;padding:5px 10px;border-radius:7px;border:1px solid var(--border);background:var(--surface2);font-size:11px;font-family:'Sora',sans-serif;cursor:pointer;color:var(--text2);transition:.12s;white-space:nowrap}
+  .copy-btn:hover{border-color:var(--text);color:var(--text)}
+  .action-row{display:flex;gap:8px;width:100%}
+  .dl-btn{flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text2);font-size:12px;font-weight:500;font-family:'Sora',sans-serif;cursor:pointer;transition:.12s;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:5px}
+  .dl-btn:hover{border-color:var(--text);color:var(--text);background:var(--surface)}
+  .open-btn{flex:1;padding:9px;border-radius:10px;border:1px solid var(--text);background:var(--text);color:var(--bg);font-size:12px;font-weight:600;font-family:'Sora',sans-serif;cursor:pointer;transition:.12s;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
+  .open-btn:hover{background:#ffffff;border-color:#ffffff}
+  .placeholder{display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:2.5rem 1.5rem;background:var(--surface);border-radius:18px;border:1px dashed var(--border);width:100%}
+  .placeholder svg{width:48px;height:48px;opacity:.15}
+  .placeholder p{font-size:13px;color:var(--text3);text-align:center;line-height:1.6}
+  .hidden{display:none!important}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">UPI QR Code Generator</h2>
+
+<div class="wrap">
+  <div class="left">
+    <div class="brand">
+      <div class="brand-dot">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="4" height="4" rx=".5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">UPI QR Generator</div>
+        <div class="brand-sub">instant payment links</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Payee name</label>
+      <input id="name" type="text" placeholder="Ravi Kumar / Café Lotus" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>UPI ID</label>
+      <input id="upi" type="text" placeholder="name@upi / phone@paytm" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Amount (₹) — optional</label>
+      <div class="amt-row" id="chips">
+        <span class="amt-chip" data-v="0">Any</span>
+        <span class="amt-chip" data-v="50">₹50</span>
+        <span class="amt-chip" data-v="100">₹100</span>
+        <span class="amt-chip" data-v="200">₹200</span>
+        <span class="amt-chip" data-v="500">₹500</span>
+        <span class="amt-chip" data-v="1000">₹1,000</span>
+      </div>
+      <input id="amount" type="number" placeholder="or type custom amount" min="0" step="1">
+    </div>
+    <div class="field">
+      <label>Note (optional)</label>
+      <input id="note" type="text" placeholder="e.g. Table 4 / Invoice #21" autocomplete="off">
+    </div>
+
+    <button class="btn" onclick="generate()">Generate QR &amp; Link →</button>
+  </div>
+
+  <div class="right">
+    <p class="right-label">Preview</p>
+
+    <div class="placeholder" id="placeholder">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="24" height="24" rx="3" stroke="#e3e3e3" stroke-width="3"/>
+        <rect x="13" y="13" width="14" height="14" rx="1.5" fill="#e3e3e3" opacity=".3"/>
+        <rect x="48" y="8" width="24" height="24" rx="3" stroke="#e3e3e3" stroke-width="3"/>
+        <rect x="53" y="13" width="14" height="14" rx="1.5" fill="#e3e3e3" opacity=".3"/>
+        <rect x="8" y="48" width="24" height="24" rx="3" stroke="#e3e3e3" stroke-width="3"/>
+        <rect x="13" y="53" width="14" height="14" rx="1.5" fill="#e3e3e3" opacity=".3"/>
+        <rect x="48" y="48" width="8" height="8" rx="1" fill="#e3e3e3" opacity=".35"/>
+        <rect x="60" y="48" width="12" height="8" rx="1" fill="#e3e3e3" opacity=".2"/>
+        <rect x="48" y="60" width="12" height="12" rx="1" fill="#e3e3e3" opacity=".18"/>
+        <rect x="64" y="60" width="8" height="8" rx="1" fill="#e3e3e3" opacity=".28"/>
+      </svg>
+      <p>Fill in the details on the left<br>and hit Generate</p>
+    </div>
+
+    <div class="qr-card hidden" id="result-card">
+      <div class="qr-wrap">
+        <canvas id="qr" width="160" height="160"></canvas>
+        <span class="qr-badge">UPI</span>
+      </div>
+      <div class="qr-name" id="r-name"></div>
+      <div class="qr-upi" id="r-upi"></div>
+      <div class="qr-amt" id="r-amt"></div>
+    </div>
+
+    <div class="link-box hidden" id="link-box">
+      <div class="link-text" id="link-text"></div>
+      <button class="copy-btn" onclick="copyLink()" id="copy-btn">Copy</button>
+    </div>
+
+    <div class="action-row hidden" id="action-row">
+      <button class="dl-btn" onclick="downloadQR()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v10M7 15l5 5 5-5"/><path d="M5 20h14"/></svg>
+        Download PNG
+      </button>
+      <a class="open-btn" id="pay-link" href="#" target="_blank">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open Link
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+let currentUPIUrl = '';
+
+document.querySelectorAll('.amt-chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.amt-chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    const v = c.dataset.v;
+    document.getElementById('amount').value = v === '0' ? '' : v;
+  });
+});
+
+document.getElementById('amount').addEventListener('input', () => {
+  document.querySelectorAll('.amt-chip').forEach(x => x.classList.remove('active'));
+  const v = document.getElementById('amount').value;
+  if (!v) document.querySelector('.amt-chip[data-v="0"]').classList.add('active');
+});
+
+function buildUPIUrl(upi, name, amount, note) {
+  let url = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(name)}&cu=INR`;
+  if (amount && parseFloat(amount) > 0) url += `&am=${parseFloat(amount).toFixed(2)}`;
+  if (note) url += `&tn=${encodeURIComponent(note)}`;
+  return url;
+}
+
+async function generate() {
+  const name = document.getElementById('name').value.trim();
+  const upi = document.getElementById('upi').value.trim();
+  const amount = document.getElementById('amount').value.trim();
+  const note = document.getElementById('note').value.trim();
+  if (!name) { alert('Please enter payee name'); return; }
+  if (!upi || !upi.includes('@')) { alert('Please enter a valid UPI ID (e.g. name@upi)'); return; }
+  const upiUrl = buildUPIUrl(upi, name, amount, note);
+  currentUPIUrl = upiUrl;
+  const canvas = document.getElementById('qr');
+  try {
+    await QRCode.toCanvas(canvas, upiUrl, {
+      width: 160, margin: 1,
+      color: { dark: '#111111', light: '#e3e3e3' },
+      errorCorrectionLevel: 'H'
+    });
+    document.getElementById('r-name').textContent = name;
+    document.getElementById('r-upi').textContent = upi;
+    document.getElementById('r-amt').textContent = (amount && parseFloat(amount) > 0)
+      ? '₹' + parseFloat(amount).toLocaleString('en-IN') : 'Any amount';
+    document.getElementById('link-text').textContent = upiUrl;
+    document.getElementById('pay-link').href = upiUrl;
+    document.getElementById('placeholder').classList.add('hidden');
+    document.getElementById('result-card').classList.remove('hidden');
+    document.getElementById('link-box').classList.remove('hidden');
+    document.getElementById('action-row').classList.remove('hidden');
+    document.getElementById('copy-btn').textContent = 'Copy';
+  } catch(e) { alert('Error: ' + e.message); }
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(currentUPIUrl).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ Copied';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+
+function downloadQR() {
+  const name = document.getElementById('name').value.trim() || 'payment';
+  const amount = document.getElementById('amount').value.trim();
+  const upi = document.getElementById('upi').value.trim();
+  const size = 480;
+  const offscreen = document.createElement('canvas');
+  offscreen.width = size;
+  offscreen.height = size + 120;
+  const ctx = offscreen.getContext('2d');
+  ctx.fillStyle = '#202020';
+  ctx.fillRect(0, 0, offscreen.width, offscreen.height);
+  ctx.fillStyle = '#111111';
+  ctx.fillRect(0, 0, size, 54);
+  ctx.strokeStyle = '#424242';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(0, 0, size, 54);
+  ctx.fillStyle = '#e3e3e3';
+  ctx.font = 'bold 15px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('UPI PAYMENT', size/2, 23);
+  ctx.fillStyle = '#666666';
+  ctx.font = '11px monospace';
+  ctx.fillText(upi, size/2, 42);
+  QRCode.toCanvas(document.createElement('canvas'), currentUPIUrl, {
+    width: size - 40, margin: 2,
+    color: { dark: '#111111', light: '#e3e3e3' },
+    errorCorrectionLevel: 'H'
+  }).then(qrCanvas => {
+    ctx.drawImage(qrCanvas, 20, 64, size-40, size-40);
+    ctx.fillStyle = '#e3e3e3';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(name, size/2, size + 82);
+    if (amount && parseFloat(amount) > 0) {
+      ctx.fillStyle = '#aaaaaa';
+      ctx.font = '16px monospace';
+      ctx.fillText('₹' + parseFloat(amount).toLocaleString('en-IN'), size/2, size + 106);
+    }
+    const link = document.createElement('a');
+    link.download = `upi-qr-${name.replace(/\s+/g,'-').toLowerCase()}.png`;
+    link.href = offscreen.toDataURL('image/png');
+    link.click();
+  });
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter') generate(); });
+</script>
